@@ -1,0 +1,26 @@
+name: try
+on:
+  push:
+    branches: [ try-action ]
+permissions:
+  contents: read
+jobs:
+  # What `uses: motemen/Camello@<tag>` does: it installs the last release, not
+  # the binary of this commit.
+  action:
+    name: Action (${{ matrix.os }}${{ matrix.container && ', container' }})
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, ubuntu-24.04-arm, macos-latest ]
+        container: [ "" ]
+        include:
+          # No gh in there
+          - os: ubuntu-latest
+            container: perl:5.42
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - uses: ./
+    - run: camello format -e 'my %h=(a=>1);'
