@@ -4,6 +4,7 @@
 
 ### Added
 
+- Hooks for pre-commit: `camello-format` and `camello-check`.
 - `camello check` reports thirteen lint rules, each a `warning`: ways of writing
   Perl that do not do what they say (`docs/lint.md`, LINT-1..LINT-12).
 - `## no critic`, with or without Perl::Critic policy names, silences the lint

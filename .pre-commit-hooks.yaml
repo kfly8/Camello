@@ -1,0 +1,13 @@
+- id: camello-format
+  name: camello format
+  entry: camello format
+  language: rust
+  files: '\.(pl|pm|t|psgi)$'
+  require_serial: true
+
+- id: camello-check
+  name: camello check
+  entry: camello check
+  language: rust
+  files: '\.(pl|pm|t|psgi)$'
+  require_serial: true

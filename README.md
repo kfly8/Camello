@@ -72,6 +72,25 @@ command line, which is left alone with a line on stderr saying why.
 `--no-ignore` reads neither file. `camello check` and `camello lsp` walk by the
 same rules (`docs/formatting.md`, IGNORE).
 
+### pre-commit
+
+For [pre-commit](https://pre-commit.com/), put this in `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/motemen/Camello
+    rev: v0.2.6
+    hooks:
+      - id: camello-format
+      - id: camello-check
+```
+
+`rev` pins the version. The formatter's output still changes between
+versions. The first run builds Camello, which takes a while.
+
+To make `camello check` fail on a warning too, add
+`args: [--error-on, warning]` under `- id: camello-check`.
+
 ## Check
 
 ```bash
