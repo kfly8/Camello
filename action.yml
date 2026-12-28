@@ -1,0 +1,10 @@
+# The tag of the action is the version of Camello: `uses: motemen/Camello@v0.2.6`.
+name: Set up Camello
+description: Puts camello, a formatter and static checker for Perl, on the PATH
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/setup-action"
