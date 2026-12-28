@@ -4,6 +4,7 @@
 
 ### Added
 
+- A GitHub Action, `uses: motemen/Camello@<tag>`, puts camello on the `PATH`.
 - `camello check` reports thirteen lint rules, each a `warning`: ways of writing
   Perl that do not do what they say (`docs/lint.md`, LINT-1..LINT-12).
 - `## no critic`, with or without Perl::Critic policy names, silences the lint

@@ -72,6 +72,17 @@ command line, which is left alone with a line on stderr saying why.
 `--no-ignore` reads neither file. `camello check` and `camello lsp` walk by the
 same rules (`docs/formatting.md`, IGNORE).
 
+### GitHub Actions
+
+The action puts the released binary on the `PATH`, on Linux and macOS. Its tag is
+the version of camello:
+
+```yaml
+- uses: motemen/Camello@v0.2.6
+- run: camello format --check lib t
+- run: camello check lib t
+```
+
 ## Check
 
 ```bash
